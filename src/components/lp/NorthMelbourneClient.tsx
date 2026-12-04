@@ -968,8 +968,8 @@ export default function NorthMelbourneClient({ googleRatingValue = 5.0, googleRe
             <Link href="/book" className="cta-btn-primary w-full sm:w-auto shadow-sm">
               Get an Instant Quote
             </Link>
-            <a href="tel:0451423786" className="cta-btn-secondary w-full sm:w-auto bg-white">
-              Call us: 0451 423 786
+            <a href="tel:+61495037786" className="cta-btn-secondary w-full sm:w-auto bg-white">
+              Call us: 0495 037 786
             </a>
           </div>
 

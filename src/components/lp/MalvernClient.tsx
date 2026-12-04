@@ -751,8 +751,8 @@ export default function MalvernClient({ googleRatingValue = 5.0, googleReviewCou
             <a href="/book" className="bg-[#1a1a1a] text-white rounded-full px-[32px] py-[13px] text-[14px] font-[600] hover:bg-[#FB8C42] transition-colors">
               Get an Instant Quote
             </a>
-            <a href="tel:0451433786" className="border border-[#e5e7eb] text-[#6b7280] rounded-full px-[32px] py-[13px] text-[14px] font-[600] hover:bg-[#f9fafb] transition-colors">
-              Call us: 0451 433 786
+            <a href="tel:+61495037786" className="border border-[#e5e7eb] text-[#6b7280] rounded-full px-[32px] py-[13px] text-[14px] font-[600] hover:bg-[#f9fafb] transition-colors">
+              Call us: 0495 037 786
             </a>
           </div>
 

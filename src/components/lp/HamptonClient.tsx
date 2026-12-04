@@ -758,11 +758,11 @@ export default function HamptonClient({
                     Get an instant quote <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
                   </a>
                   <a
-                    href="tel:0451423786"
+                    href="tel:+61495037786"
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-white/5 border border-white/10 text-white font-semibold text-[15px] hover:bg-white/10 transition-all duration-300"
                   >
                     <Phone className="w-4 h-4" />
-                    Call us: 0451 423 786
+                    Call us: 0495 037 786
                   </a>
                 </div>
               </ScrollReveal>

@@ -62,7 +62,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">Phone</p>
-                  <p className="font-medium">+61 (03) 1234 5678</p>
+                  <p className="font-medium">0495 037 786</p>
                 </div>
               </div>
               <div className="flex items-center gap-4">

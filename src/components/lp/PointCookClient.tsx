@@ -823,8 +823,8 @@ export default function PointCookClient({ googleRatingValue = 5.0, googleReviewC
             <Link href="/book" className="w-full sm:w-auto px-8 py-4 bg-[#d97706] hover:bg-[#d97706]/90 text-white font-bold text-[15px] rounded-full transition-colors shadow-lg shadow-[#d97706]/20">
               Get an Instant Quote
             </Link>
-            <a href="tel:0451423786" className="w-full sm:w-auto px-8 py-4 bg-transparent border border-white/20 hover:bg-white/5 text-white font-bold text-[15px] rounded-full transition-colors">
-              Call us: 0451 423 786
+            <a href="tel:+61495037786" className="w-full sm:w-auto px-8 py-4 bg-transparent border border-white/20 hover:bg-white/5 text-white font-bold text-[15px] rounded-full transition-colors">
+              Call us: 0495 037 786
             </a>
           </div>
 

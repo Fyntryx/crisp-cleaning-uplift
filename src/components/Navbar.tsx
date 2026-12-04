@@ -236,7 +236,7 @@ export default function Navbar({ bookingLink = "/book" }: { bookingLink?: string
         {/* Desktop CTA */}
         <div className="hidden md:flex items-center gap-4 ml-auto">
           <a
-            href="tel:0451433786"
+            href="tel:+61495037786"
             className={cn(
               "flex items-center gap-2 text-[15px] font-semibold transition-colors duration-300",
               isScrolled || !isTransparentTop
@@ -245,7 +245,7 @@ export default function Navbar({ bookingLink = "/book" }: { bookingLink?: string
             )}
           >
             <Phone size={16} className="opacity-80" />
-            <span>0451 433 786</span>
+            <span>0495 037 786</span>
           </a>
 
           <a
@@ -371,8 +371,8 @@ export default function Navbar({ bookingLink = "/book" }: { bookingLink?: string
               );
             })}
             <div className="flex flex-col gap-3 pt-4 border-t border-gray-150">
-              <a href="tel:0451433786" className="flex items-center justify-center gap-2 font-bold py-2 text-neutral-800 hover:text-[#FB8C42] transition-colors">
-                <Phone size={16} className="text-[#FB8C42]" /> 0451 433 786
+              <a href="tel:+61495037786" className="flex items-center justify-center gap-2 font-bold py-2 text-neutral-800 hover:text-[#FB8C42] transition-colors">
+                <Phone size={16} className="text-[#FB8C42]" /> 0495 037 786
               </a>
               <div className="mt-3 flex flex-col gap-3">
                 <a

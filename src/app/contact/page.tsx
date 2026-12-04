@@ -93,9 +93,9 @@ const ContactPage = () => {
                         Mon-Sun from 8am to 8pm
                       </p>
                       <a
-                        href="tel:+61451433786"
+                        href="tel:+61495037786"
                         className="text-[#FB8C42] font-medium hover:underline text-[15px]">
-                        +61 451 433 786
+                        0495 037 786
                       </a>
                     </div>
                   </div>

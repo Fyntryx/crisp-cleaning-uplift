@@ -612,8 +612,8 @@ export default function BrunswickClient({ googleRatingValue = 5.0, googleReviewC
             <a href="/book" className="bg-[#1C1C1C] text-white rounded-[99px] px-[32px] py-[14px] font-[600] w-full sm:w-auto hover:bg-[#d97706] transition-colors">
               Get an Instant Quote
             </a>
-            <a href="tel:0451423786" className="border border-[rgba(255,255,255,0.3)] text-white rounded-[99px] px-[32px] py-[14px] font-[600] w-full sm:w-auto hover:bg-[rgba(255,255,255,0.1)] transition-colors">
-              Call us: 0451 423 786
+            <a href="tel:+61495037786" className="border border-[rgba(255,255,255,0.3)] text-white rounded-[99px] px-[32px] py-[14px] font-[600] w-full sm:w-auto hover:bg-[rgba(255,255,255,0.1)] transition-colors">
+              Call us: 0495 037 786
             </a>
           </div>
           

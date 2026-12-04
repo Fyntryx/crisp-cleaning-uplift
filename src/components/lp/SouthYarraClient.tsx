@@ -951,8 +951,8 @@ export default function SouthYarraClient({ googleRatingValue = 5.0, googleReview
             <a href="/book" className="bg-[#d97706] text-white rounded-[99px] px-[32px] py-[14px] text-[15px] font-[600] hover:bg-[#b45309] transition-colors w-full sm:w-auto">
               Get an Instant Quote
             </a>
-            <a href="tel:0451423786" className="border-[1.5px] border-[#d97706] text-[#d97706] rounded-[99px] px-[32px] py-[14px] text-[15px] font-[600] hover:bg-[rgba(217,119,6,0.05)] transition-colors w-full sm:w-auto">
-              Call us: 0451 423 786
+            <a href="tel:+61495037786" className="border-[1.5px] border-[#d97706] text-[#d97706] rounded-[99px] px-[32px] py-[14px] text-[15px] font-[600] hover:bg-[rgba(217,119,6,0.05)] transition-colors w-full sm:w-auto">
+              Call us: 0495 037 786
             </a>
           </div>
           

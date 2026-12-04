@@ -723,8 +723,8 @@ export default function MelbourneCBDClient({ googleRatingValue = 5.0, googleRevi
               <Link href="/book" className="bg-[#d97706] text-white rounded-full px-[32px] py-[14px] text-[15px] font-[600] hover:bg-[#b46205] transition-colors">
                 Get an Instant Quote
               </Link>
-              <a href="tel:0451423786" className="border border-[rgba(255,255,255,0.15)] text-white rounded-full px-[32px] py-[14px] text-[15px] font-[600] hover:bg-[rgba(255,255,255,0.05)] transition-colors">
-                Call us: 0451 423 786
+              <a href="tel:+61495037786" className="border border-[rgba(255,255,255,0.15)] text-white rounded-full px-[32px] py-[14px] text-[15px] font-[600] hover:bg-[rgba(255,255,255,0.05)] transition-colors">
+                Call us: 0495 037 786
               </a>
             </div>
 

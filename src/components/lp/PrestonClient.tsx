@@ -956,8 +956,8 @@ export default function PrestonClient({ googleRatingValue = 5.0, googleReviewCou
             <Link href="/book" className="bg-[#d97706] text-white rounded-full px-8 py-3.5 font-semibold hover:bg-[#b46205] transition-colors w-full sm:w-auto shadow-sm">
               Get an Instant Quote
             </Link>
-            <a href="tel:0451423786" className="border border-white/15 text-white rounded-full px-8 py-3.5 font-medium hover:bg-white/5 transition-colors w-full sm:w-auto">
-              Call us: 0451 423 786
+            <a href="tel:+61495037786" className="border border-white/15 text-white rounded-full px-8 py-3.5 font-medium hover:bg-white/5 transition-colors w-full sm:w-auto">
+              Call us: 0495 037 786
             </a>
           </div>
 

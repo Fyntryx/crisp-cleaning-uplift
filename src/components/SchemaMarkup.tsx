@@ -16,7 +16,7 @@ export default async function SchemaMarkup() {
         "@type": ["Organization", "LocalBusiness"],
         "@id": "https://crispcleaning.com.au/#organization",
         "name": "Crisp Cleaning",
-        "telephone": "0451433786",
+        "telephone": "+61495037786",
         "email": "crispcleaningmelbourne@gmail.com",
         "url": "https://www.crispcleaning.com.au",
         "logo": "https://crispcleaning.com.au/crisp-cleaning-logo.webp",

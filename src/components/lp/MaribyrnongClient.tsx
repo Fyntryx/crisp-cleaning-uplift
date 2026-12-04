@@ -881,8 +881,8 @@ export default function MaribyrnongClient({ googleRatingValue = 5.0, googleRevie
             <a href="/book" className="bg-[#FB8C42] text-white rounded-full px-[28px] py-[14px] text-[14px] font-[600] hover:bg-[#ea6309] transition-colors inline-block">
               Get an Instant Quote
             </a>
-            <a href="tel:0451433786" className="border border-[rgba(255,255,255,0.2)] text-white rounded-full px-[28px] py-[14px] text-[14px] font-[600] hover:bg-[rgba(255,255,255,0.05)] transition-colors inline-block">
-              Call us: 0451 433 786
+            <a href="tel:+61495037786" className="border border-[rgba(255,255,255,0.2)] text-white rounded-full px-[28px] py-[14px] text-[14px] font-[600] hover:bg-[rgba(255,255,255,0.05)] transition-colors inline-block">
+              Call us: 0495 037 786
             </a>
           </div>
 

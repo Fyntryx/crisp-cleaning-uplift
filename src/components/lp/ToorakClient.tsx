@@ -732,8 +732,8 @@ export default function ToorakClient({ googleRatingValue = 5.0, googleReviewCoun
             <a href="/book" className="bg-[#d97706] text-white rounded-[99px] px-[32px] py-[14px] text-[15px] font-[600] hover:bg-[#d97706] transition-colors w-full sm:w-auto">
               Get an Instant Quote
             </a>
-            <a href="tel:0451423786" className="border border-[rgba(255,255,255,0.15)] text-white rounded-[99px] px-[32px] py-[14px] text-[15px] font-[600] hover:bg-[rgba(255,255,255,0.05)] transition-colors w-full sm:w-auto">
-              Call us: 0451 423 786
+            <a href="tel:+61495037786" className="border border-[rgba(255,255,255,0.15)] text-white rounded-[99px] px-[32px] py-[14px] text-[15px] font-[600] hover:bg-[rgba(255,255,255,0.05)] transition-colors w-full sm:w-auto">
+              Call us: 0495 037 786
             </a>
           </div>
           

@@ -3138,11 +3138,11 @@ const QuoteRequestFlow = ({ hiddenInline = false }: { hiddenInline?: boolean }) 
                       <div className="hidden md:flex items-center gap-3 absolute right-0">
                         <span className="text-[calc(0.8125*var(--scale-unit))] font-medium text-gray-500">Need help?</span>
                         <a
-                          href="tel:0451433786"
+                          href="tel:+61495037786"
                           className="flex items-center gap-2 px-4 py-2 rounded-full font-medium text-[calc(0.8125*var(--scale-unit))] text-gray-900 bg-white border border-gray-200 hover:border-[#FB8C42]/50 hover:bg-orange-50/30 transition-all shadow-sm"
                         >
                           <Phone className="w-4 h-4 text-gray-400" />
-                          <span className="font-bold">0451 433 786</span>
+                          <span className="font-bold">0495 037 786</span>
                         </a>
                       </div>
                     </>

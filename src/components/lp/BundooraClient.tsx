@@ -926,8 +926,8 @@ export default function BundooraClient({ googleRatingValue = 5.0, googleReviewCo
             <Link href="/book" className="bg-[#d97706] text-white rounded-full px-[32px] py-[14px] font-semibold hover:bg-[#b46305] transition-colors w-full sm:w-auto">
               Get an Instant Quote
             </Link>
-            <a href="tel:0451423786" className="border border-white/15 text-white rounded-full px-[32px] py-[14px] font-semibold hover:bg-white/5 transition-colors w-full sm:w-auto">
-              Call us: 0451 423 786
+            <a href="tel:+61495037786" className="border border-white/15 text-white rounded-full px-[32px] py-[14px] font-semibold hover:bg-white/5 transition-colors w-full sm:w-auto">
+              Call us: 0495 037 786
             </a>
           </div>
 

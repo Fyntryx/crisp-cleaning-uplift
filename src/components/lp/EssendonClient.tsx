@@ -934,10 +934,10 @@ export default function EssendonClient({
                 Get an Instant Quote
               </a>
               <a
-                href="tel:0451423786"
+                href="tel:+61495037786"
                 className="inline-flex justify-center items-center px-8 py-3.5 rounded-full border-[1.5px] border-[#1a1a1a] text-[#1a1a1a] font-semibold text-[15px] hover:bg-gray-50 transition-colors"
               >
-                Call us: 0451 423 786
+                Call us: 0495 037 786
               </a>
             </div>
 

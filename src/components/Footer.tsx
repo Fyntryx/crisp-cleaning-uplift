@@ -116,8 +116,8 @@ const Footer = async () => {
               <h4 className="font-bold mb-6 text-foreground text-lg tracking-wide">Help & Support</h4>
               <div className="space-y-3 flex flex-col items-center md:items-start">
                 {/* <-- Updated Phone Number --> */}
-                <a href="tel:0451433786" className="text-foreground hover:text-primary transition-colors block text-2xl font-bold mb-2">
-                  0451 433 786
+                <a href="tel:+61495037786" className="text-foreground hover:text-primary transition-colors block text-2xl font-bold mb-2">
+                  0495 037 786
                 </a>
                 <a href="mailto:crispcleaningmelbourne@gmail.com" className="text-muted-foreground hover:text-primary transition-colors block font-medium">
                   crispcleaningmelbourne@gmail.com
