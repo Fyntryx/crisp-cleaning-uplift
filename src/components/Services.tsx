@@ -1318,11 +1318,15 @@ const Services = ({ hiddenInline = false }: { hiddenInline?: boolean }) => {
     };
 
     try {
-      await fetch(`${API_BASE_URL}/api/public/leads`, {
+      const leadRes = await fetch(`${API_BASE_URL}/api/public/leads`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
+      const leadData = await leadRes.json().catch(() => null);
+      if (leadData?.success && leadData?.lead?.id && typeof window !== "undefined") {
+        sessionStorage.setItem("crisp_lead_id", leadData.lead.id);
+      }
 
       // Push to GTM dataLayer
       if (typeof window !== "undefined") {

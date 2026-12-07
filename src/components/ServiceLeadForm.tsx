@@ -68,8 +68,10 @@ export default function ServiceLeadForm({
     }
 
     const { source, trackingData } = getTrackingPayload(`Service Page Hero - ${serviceType}`);
+    const existingLeadId = typeof window !== "undefined" ? sessionStorage.getItem("crisp_lead_id") : null;
 
     const payload = {
+      ...(existingLeadId ? { id: existingLeadId } : {}),
       fullName: formData.fullName.trim(),
       email: formData.email,
       phone: formData.phone,
@@ -104,11 +106,15 @@ export default function ServiceLeadForm({
     };
 
     try {
-      await fetch(`${API_BASE_URL}/api/public/leads`, {
-        method: "POST",
+      const leadRes = await fetch(`${API_BASE_URL}/api/public/leads`, {
+        method: existingLeadId ? "PUT" : "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
+      const leadData = await leadRes.json().catch(() => null);
+      if (leadData?.success && leadData?.lead?.id && typeof window !== "undefined") {
+        sessionStorage.setItem("crisp_lead_id", leadData.lead.id);
+      }
 
       if (typeof window !== "undefined") {
         (window as any).dataLayer = (window as any).dataLayer || [];
