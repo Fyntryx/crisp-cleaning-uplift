@@ -609,11 +609,146 @@ const QuoteRequestFlow = ({ hiddenInline = false }: { hiddenInline?: boolean }) 
     }
   }, [isModalOpen, hiddenInline]);
 
+  const API_BASE_URL = (
+    process.env.NEXT_PUBLIC_API_BASE_URL || "https://crisp-cleaning-app-seven.vercel.app"
+  ).replace(/\/$/, "");
+
   const prevStepRef = useRef(1);
+  const resumeLoadedRef = useRef(false);
+
+  // Resume incomplete-enquiry permalink (?resume=<signedToken>): restores saved Lead fields and
+  // reopens directly at their last incomplete step without requiring login or re-registration.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const resumeToken = params.get("resume");
+    if (!resumeToken) return;
+
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch(
+          `${API_BASE_URL}/api/public/leads/resume?token=${encodeURIComponent(resumeToken)}`
+        );
+        if (!res.ok) return;
+        const data = await res.json();
+        const lead = data?.lead;
+        if (cancelled || !data?.success || !lead?.id) return;
+
+        resumeLoadedRef.current = true;
+
+        const nameParts = String(lead.fullName || "").trim().split(/\s+/);
+        const firstName = nameParts[0] || "";
+        const lastName = nameParts.slice(1).join(" ");
+
+        sessionStorage.setItem("crisp_lead_id", lead.id);
+        sessionStorage.setItem("crisp_lead_captured", "true");
+        if (firstName) sessionStorage.setItem("crisp_lead_first_name", firstName);
+        if (lastName) sessionStorage.setItem("crisp_lead_last_name", lastName);
+        if (lead.email) sessionStorage.setItem("crisp_lead_email", lead.email);
+        if (lead.phone) sessionStorage.setItem("crisp_lead_phone", lead.phone);
+
+        // Map backend canonical service types ("Regular") back to UI card values ("Standard")
+        const rawSvc = String(lead.serviceType || "").trim();
+        const uiCleaningType =
+          rawSvc.toLowerCase() === "regular" || rawSvc.toLowerCase() === "standard"
+            ? "Standard"
+            : rawSvc.toLowerCase() === "deep"
+              ? "Deep"
+              : rawSvc.toLowerCase() === "vacate"
+                ? "Vacate"
+                : "";
+
+        // Parse saved extras string ("2x Oven, 1x Fridge")
+        const parsedExtras: Record<string, number> = {};
+        if (typeof lead.addons === "string" && lead.addons.trim() && lead.addons.trim().toLowerCase() !== "none") {
+          for (const part of lead.addons.split(",")) {
+            const m = part.trim().match(/^(\d+)\s*x\s*(.+)$/i);
+            if (m) {
+              parsedExtras[m[2].trim()] = Number.parseInt(m[1], 10) || 1;
+            } else if (part.trim()) {
+              parsedExtras[part.trim()] = 1;
+            }
+          }
+        }
+
+        const derivedSuburb =
+          lead.suburb ||
+          (typeof lead.address === "string" && lead.address.includes(",")
+            ? lead.address.split(",").slice(1).join(",").trim()
+            : lead.address || "");
+
+        setFormData((prev) => ({
+          ...prev,
+          serviceCategory: "residential",
+          ...(uiCleaningType ? { cleaningType: uiCleaningType as CleaningType } : {}),
+          homeDetails: {
+            bedrooms: typeof lead.bedrooms === "number" ? lead.bedrooms : prev.homeDetails.bedrooms,
+            bathrooms: typeof lead.bathrooms === "number" ? lead.bathrooms : prev.homeDetails.bathrooms,
+            kitchens: typeof lead.kitchen === "number" ? lead.kitchen : prev.homeDetails.kitchens,
+            livingRooms:
+              typeof lead.livingRooms === "number"
+                ? lead.livingRooms
+                : typeof lead.living === "number"
+                  ? lead.living
+                  : prev.homeDetails.livingRooms,
+            other: typeof lead.other === "number" ? lead.other : prev.homeDetails.other,
+          },
+          ...(Object.keys(parsedExtras).length > 0 ? { extras: parsedExtras } : {}),
+          ...(lead.condition ? { condition: lead.condition } : {}),
+          ...(lead.frequency ? { frequency: lead.frequency as Frequency } : {}),
+          instructions: {
+            entry: lead.entryInstruction || prev.instructions.entry,
+            parking: lead.parkingInstruction || prev.instructions.parking,
+            pets: lead.petsInstruction || prev.instructions.pets,
+            chemicals: lead.chemicalsInstruction || prev.instructions.chemicals,
+            notes: lead.notesInstruction || prev.instructions.notes,
+          },
+          contact: {
+            ...prev.contact,
+            firstName: firstName || prev.contact.firstName,
+            lastName: lastName || prev.contact.lastName,
+            email: lead.email || prev.contact.email,
+            phone: lead.phone || prev.contact.phone,
+            address: lead.address || prev.contact.address,
+            suburb: derivedSuburb || prev.contact.suburb,
+          },
+        }));
+
+        setDiscountClaimed(true);
+        setHasClickedService(true);
+        setIsModalOpen(true);
+
+        const rawLatest = typeof lead.latestStep === "number" ? lead.latestStep : 2;
+        const hasStep2Data = Boolean(derivedSuburb && uiCleaningType);
+        const hasStep3Data =
+          (Number(lead.bedrooms) || 0) + (Number(lead.bathrooms) || 0) > 0;
+        const inferredStep =
+          rawLatest >= 2
+            ? rawLatest
+            : !hasStep2Data
+              ? 2
+              : !hasStep3Data
+                ? 3
+                : 4;
+        const targetStep = Math.max(2, Math.min(5, inferredStep));
+        setCurrentStep(targetStep);
+      } catch (err) {
+        console.error("Failed to resume lead from permalink", err);
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [API_BASE_URL]);
 
   useEffect(() => {
     const handleUrlBooking = () => {
       if (typeof window !== "undefined") {
+        if (resumeLoadedRef.current || new URLSearchParams(window.location.search).get("resume")) {
+          return;
+        }
         const isLeadCaptured = sessionStorage.getItem("crisp_lead_captured") === "true";
         if (isLeadCaptured) {
           setCurrentStep(2);
@@ -793,10 +928,6 @@ const QuoteRequestFlow = ({ hiddenInline = false }: { hiddenInline?: boolean }) 
     setOutOfAreaFee(0);
     setIsAddressValid(true);
   };
-
-  const API_BASE_URL = (
-    process.env.NEXT_PUBLIC_API_BASE_URL || "https://crisp-cleaning-app-seven.vercel.app"
-  ).replace(/\/$/, "");
 
   useEffect(() => {
     setMounted(true);
