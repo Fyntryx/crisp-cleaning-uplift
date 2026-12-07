@@ -1876,7 +1876,7 @@ const Services = ({ hiddenInline = false }: { hiddenInline?: boolean }) => {
                     .map((extra) => {
                       const count = formData.extras?.[extra] || 0;
                       const isSelected = count > 0;
-                      const isCounterAddon = extra === 'Windows' || extra === 'Walls';
+                      const isCounterAddon = extra === 'Windows';
 
                       if (isCounterAddon && isSelected) {
                         return (

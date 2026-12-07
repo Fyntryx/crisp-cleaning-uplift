@@ -1996,7 +1996,7 @@ const Services = ({ hiddenInline = false }: { hiddenInline?: boolean }) => {
                     .map((extra) => {
                       const count = formData.extras?.[extra] || 0;
                       const isSelected = count > 0;
-                      const isCounterAddon = extra === 'Windows' || extra === 'Walls';
+                      const isCounterAddon = extra === 'Windows';
                       const price = (pricingConfig?.extraPrices || EXTRA_PRICES)[extra] || 0;
 
                       return (
